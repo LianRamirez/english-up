@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5b4bdb">
+<title>English Up · Evolve 2</title>
+<style>
+  :root{
+    --bg:#f5f3ff; --card:#ffffff; --ink:#1e1b3a; --muted:#6b6890;
+    --pri:#5b4bdb; --pri2:#8b7bff; --ok:#16a34a; --okbg:#dcfce7; --bad:#dc2626; --badbg:#fee2e2;
+    --warn:#f59e0b; --line:#e6e3f7; --r:18px;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:17px;line-height:1.45}
+  button{font:inherit;cursor:pointer;border:0}
+  .wrap{max-width:640px;margin:0 auto;padding:16px 16px 100px}
+  header.top{display:flex;align-items:center;gap:12px;padding:6px 0 14px}
+  header.top .logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--pri),var(--pri2));display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
+  header.top h1{font-size:20px;margin:0}
+  header.top small{color:var(--muted)}
+  .stats{margin-left:auto;display:flex;gap:8px}
+  .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-weight:700;font-size:14px;white-space:nowrap}
+  .card{background:var(--card);border-radius:var(--r);padding:18px;box-shadow:0 2px 0 var(--line);border:1px solid var(--line);margin-bottom:14px}
+  .hello{background:linear-gradient(135deg,var(--pri),var(--pri2));color:#fff;border:0}
+  .hello p{margin:.3em 0 0;opacity:.95}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .unit{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;text-align:left;display:flex;flex-direction:column;gap:6px;min-height:132px;box-shadow:0 3px 0 var(--line);transition:transform .08s}
+  .unit:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+  .unit .em{font-size:30px}
+  .unit b{font-size:16px}
+  .unit span{color:var(--muted);font-size:13px}
+  .bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:auto}
+  .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ok),#4ade80);width:0;transition:width .4s}
+  .back{background:none;color:var(--pri);font-weight:700;padding:6px 0;margin-bottom:6px}
+  h2{margin:.2em 0 .4em;font-size:22px}
+  h3{margin:1em 0 .3em;font-size:18px}
+  .tip{background:#eef2ff;border-left:5px solid var(--pri);border-radius:12px;padding:12px 14px;margin:10px 0}
+  .tip.warn{background:#fff7ed;border-color:var(--warn)}
+  table.t{width:100%;border-collapse:collapse;margin:8px 0;font-size:15px}
+  table.t td,table.t th{border:1px solid var(--line);padding:8px;text-align:left;vertical-align:top}
+  table.t th{background:#f1efff}
+  .en{color:var(--pri);font-weight:700}
+  .say{background:#efeaff;color:var(--pri);border-radius:999px;padding:3px 10px;font-size:14px;font-weight:700;margin-left:6px;vertical-align:middle}
+  .btn{display:block;width:100%;background:var(--pri);color:#fff;font-weight:800;border-radius:16px;padding:15px;box-shadow:0 4px 0 #3f31b5;margin-top:12px;font-size:17px}
+  .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3f31b5}
+  .btn.sec{background:#fff;color:var(--pri);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+  .btn:disabled{opacity:.45}
+  .q{font-size:19px;font-weight:700;margin:4px 0 14px}
+  .ctx{color:var(--muted);font-size:15px;margin-bottom:6px}
+  .opts{display:flex;flex-direction:column;gap:10px}
+  .opt{background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px 14px;text-align:left;box-shadow:0 3px 0 var(--line);font-size:17px}
+  .opt.ok{border-color:var(--ok);background:var(--okbg)}
+  .opt.bad{border-color:var(--bad);background:var(--badbg)}
+  .opt:disabled{color:var(--ink)}
+  .fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:16px}
+  .fb.ok{background:var(--okbg);color:#14532d}
+  .fb.bad{background:var(--badbg);color:#7f1d1d}
+  .progress{height:12px;background:var(--line);border-radius:9px;overflow:hidden;margin:4px 0 14px}
+  .progress i{display:block;height:100%;background:var(--ok);transition:width .3s}
+  .row{display:flex;gap:10px;align-items:center}
+  .flash{perspective:900px;height:220px;margin:6px 0 10px}
+  .flash .in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flash.flip .in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:var(--r);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;text-align:center;border:2px solid var(--line);background:#fff}
+  .face.b{transform:rotateY(180deg);background:#f1efff}
+  .face .big{font-size:58px}
+  .face .w{font-size:28px;font-weight:800;color:var(--pri)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;min-height:54px;padding:10px;border:2px dashed var(--line);border-radius:14px;background:#fff}
+  .chip{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 12px;box-shadow:0 3px 0 var(--line);font-size:16px}
+  .chip.used{visibility:hidden}
+  .bank{border:0;background:none;padding:10px 0}
+  textarea,input[type=text]{width:100%;font:inherit;border:2px solid var(--line);border-radius:14px;padding:12px;background:#fff;color:var(--ink)}
+  textarea{min-height:150px;resize:vertical}
+  .check li{margin:6px 0}
+  .check li.done{color:var(--ok);font-weight:700}
+  .done-card{text-align:center}
+  .done-card .big{font-size:64px}
+  .listen{display:flex;gap:10px;margin-bottom:10px}
+  .listen button{flex:1;background:#efeaff;color:var(--pri);font-weight:800;border-radius:14px;padding:14px}
+  .hidden{display:none}
+  .muted{color:var(--muted);font-size:14px}
+  .tabbar{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+  .tabbar button{background:none;flex:1;max-width:200px;color:var(--muted);font-weight:700;font-size:13px;display:flex;flex-direction:column;align-items:center;gap:2px}
+  .tabbar button.on{color:var(--pri)}
+  .tabbar .i{font-size:22px}
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .match .opt{font-size:15px;padding:11px}
+  .match .opt.sel{border-color:var(--pri);background:#efeaff}
+  .match .opt.gone{opacity:.25;pointer-events:none}
+  @media (max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<nav class="tabbar">
+  <button id="tHome" class="on" onclick="go('home')"><span class="i">🏠</span>Inicio</button>
+  <button id="tMix" onclick="startMix()"><span class="i">🎯</span>Repaso mixto</button>
+  <button id="tErr" onclick="startErrors()"><span class="i">🔁</span>Mis errores</button>
+</nav>
+
+<script>
+/* ============ ESTADO ============ */
+const KEY='englishup_v1';
+let S=JSON.parse(localStorage.getItem(KEY)||'{}');
+S.name=S.name||''; S.xp=S.xp||0; S.prog=S.prog||{}; S.errors=S.errors||[]; S.streak=S.streak||0; S.last=S.last||'';
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+function touchDay(){
+  const t=new Date().toDateString();
+  if(S.last!==t){const y=new Date(Date.now()-864e5).toDateString();S.streak=(S.last===y)?S.streak+1:1;S.last=t;save()}
+}
+
+/* ============ VOZ (listening) ============ */
+let voice=null;
+function pickVoice(){const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_]US/i.test(x.lang)&&/Samantha|Google US|Aria|Jenny/i.test(x.name))||v.find(x=>/en[-_]US/i.test(x.lang))||v.find(x=>/^en/i.test(x.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function speak(t,rate){if(!('speechSynthesis' in window))return alertBox('Tu navegador no puede leer en voz alta.');speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate||0.92;speechSynthesis.speak(u)}
+function alertBox(m){const d=document.createElement('div');d.className='fb bad';d.textContent=m;document.getElementById('app').prepend(d);setTimeout(()=>d.remove(),3000)}
+
+/* ============ CONTENIDO ============ */
+const UNITS=[
+{id:'simple',em:'🔄',title:'Presente simple vs. continuo',sub:'¿Rutina o ahora mismo?',
+ lesson:`
+ <p>En inglés hay dos "presentes". El truco es preguntarte: <b>¿es algo de siempre o algo que pasa ahorita?</b></p>
+ <table class="t"><tr><th>Presente simple 🔄<br><small>rutinas, hábitos, verdades</small></th><th>Presente continuo ⏳<br><small>pasa ahora / hoy / temporal</small></th></tr>
+ <tr><td><span class="en">She runs</span> every day.</td><td><span class="en">She is running</span> now.</td></tr>
+ <tr><td><span class="en">I usually go</span> to the gym.</td><td><span class="en">Today I'm studying</span>.</td></tr>
+ <tr><td><span class="en">Does he play</span> soccer?</td><td><span class="en">Is he playing</span> right now?</td></tr></table>
+ <div class="tip"><b>Palabras pista 🕵️</b><br>
+ Simple: <span class="en">always, usually, often, sometimes, never, every day, on Saturdays, three times a week</span><br>
+ Continuo: <span class="en">now, right now, at the moment, today, this week, currently, Look!, Listen!</span></div>
+ <div class="tip"><b>Cómo se forma el continuo:</b> am / is / are + verbo<b>-ing</b><br>
+ I <b>am</b> working · She <b>is</b> working · They <b>are</b> working<br>
+ Negativo: She <b>isn't</b> working · They <b>aren't</b> chatting</div>
+ <div class="tip warn"><b>Ojo con he / she / it en simple:</b> lleva <b>-s</b>.<br>
+ He go<b>es</b> · She relax<b>es</b> · James do<b>es</b> the laundry · My dad driv<b>es</b>.<br>
+ Y en preguntas/negativos la -s se va al auxiliar: <b>Does</b> she run? · She <b>doesn't</b> run.</div>
+ <div class="tip warn"><b>Error típico:</b> "She is go" ❌ → "She <b>goes</b>" ✅ o "She <b>is going</b>" ✅. Nunca mezcles <i>is</i> + verbo sin -ing.</div>`,
+ qs:[
+  {q:'My sister ___ yoga every Sunday.',o:['is doing','does','do'],a:1,why:'"every Sunday" = rutina → presente simple. Con she/my sister lleva -s: does.'},
+  {q:'Look! The kids ___ in the pool.',o:['swim','are swimming','swims'],a:1,why:'"Look!" = está pasando ahorita → presente continuo: are + swimming.'},
+  {q:'I ___ to the gym three times a week.',o:['go','am going','goes'],a:0,why:'"three times a week" = frecuencia → presente simple. Con I no lleva -s.'},
+  {q:'___ Carlos ___ right now?',o:['Does / study','Is / studying','Are / studying'],a:1,why:'"right now" → continuo. Carlos = he → is.'},
+  {q:'We usually eat at home, but today we ___ at a restaurant.',o:['eat','are eating','eats'],a:1,why:'"usually" es rutina, pero "today" cambia la rutina → continuo.'},
+  {q:'My mom ___ coffee in the morning.',o:['drink','is drinking','drinks'],a:2,why:'Es un hábito; my mom = she → drinks con -s.'},
+  {q:'They ___ TV at the moment, they are reading.',o:["aren't watching","don't watch","doesn't watch"],a:0,why:'"at the moment" → continuo negativo: aren\'t + watching.'},
+  {q:'Paola ___ her bike to school every day.',o:['is riding','ride','rides'],a:2,why:'"every day" → simple, y con she lleva -s: rides.'},
+  {q:'Shh! The baby ___.',o:['sleeps','is sleeping','sleep'],a:1,why:'"Shh!" indica que pasa justo ahora → is sleeping.'},
+  {q:'He ___ like vegetables.',o:["isn't",'doesn\'t',"don't"],a:1,why:'"like" es un gusto (siempre) → simple. Negativo con he: doesn\'t + like.'},
+  {q:'This week I ___ for my English exam.',o:['study','am studying','studies'],a:1,why:'"this week" = algo temporal → continuo.'},
+  {q:'Water ___ at 100 °C.',o:['boils','is boiling','boil'],a:0,why:'Es una verdad general → presente simple con -s.'},
+ ]},
+{id:'future',em:'📅',title:'Planes con el continuo',sub:'next weekend, tomorrow…',
+ lesson:`
+ <p>El presente continuo también sirve para <b>planes ya arreglados</b> en el futuro. La pista es una palabra de tiempo futuro.</p>
+ <table class="t"><tr><th>Plan</th><th>Significa</th></tr>
+ <tr><td><span class="en">I'm meeting</span> Ana <b>tomorrow</b>.</td><td>Ya quedé con Ana mañana.</td></tr>
+ <tr><td><span class="en">We're having</span> a party <b>on Saturday</b>.</td><td>Vamos a hacer una fiesta el sábado.</td></tr>
+ <tr><td><span class="en">Are you coming</span> with us <b>tonight</b>?</td><td>¿Vienes con nosotros hoy en la noche?</td></tr></table>
+ <div class="tip"><b>Pistas de futuro:</b> <span class="en">tonight, tomorrow, next weekend, next week, on Friday, this Saturday</span></div>
+ <div class="tip warn"><b>Preguntas:</b> el verbo to be va primero.<br>You are coming → <b>Are you</b> coming? ✅ (no "You are coming?" en examen)</div>
+ <div class="tip"><b>Pronombres que salen mucho:</b><br>
+ <span class="en">she</span> (ella, sujeto) · <span class="en">her</span> (a ella / su) · <span class="en">hers</span> (de ella)<br>
+ <i>She</i> is buying <i>her</i> a gift. The gift is <i>hers</i>.</div>`,
+ qs:[
+  {q:'Next Saturday my friends and I ___ a surprise party.',o:['am organizing','are organizing','organizes'],a:1,why:'"my friends and I" = we → are organizing. "Next Saturday" = plan.'},
+  {q:'___ coming to the concert tonight?',o:['You are','Is you','Are you'],a:2,why:'En pregunta el verbo to be va primero: Are you…?'},
+  {q:'My cousin ___ us tomorrow.',o:['is visiting','visiting','are visiting'],a:0,why:'My cousin = he/she → is + visiting.'},
+  {q:'I ___ to the party on Friday. I have an exam.',o:["am not going","is not going","are not going"],a:0,why:'Con I siempre: am not.'},
+  {q:'Sofía is buying ___ a nice candle.',o:['she','her','hers'],a:1,why:'Después del verbo (a ella) → her.'},
+  {q:'This bag isn\'t mine. It\'s ___.',o:['her','she','hers'],a:2,why:'"de ella" al final, sin sustantivo → hers.'},
+  {q:'After the movie, a band ___ live music.',o:['is playing','is play','playing'],a:0,why:'is + verbo-ing. "is play" está incompleto y "playing" solo no lleva verbo to be.'},
+  {q:'We ___ to the beach next weekend!',o:['go','are going','goes'],a:1,why:'"next weekend" = plan → are going.'},
+  {q:'What ___ you doing this Saturday?',o:['are','is','do'],a:0,why:'you → are. "What are you doing…?" es la forma de preguntar planes.'},
+  {q:'My sister ___ 20 next Saturday. It\'s her birthday!',o:['is turning','turning','are turning'],a:0,why:'My sister = she → is turning.'},
+ ]},
+{id:'vocab',em:'🏅',title:'Vocabulario: deportes',sub:'Tarjetas + práctica',
+ cards:[
+  ['🏃','athlete','atleta','He is a fast athlete.'],['🎾','court','cancha (tenis/basket)','Is there a tennis court near here?'],
+  ['📣','fans','aficionados','The fans are singing.'],['⚽','field','campo (futbol)','The players are on the field.'],
+  ['🏋️','gym','gimnasio','I go to the gym every day.'],['🏊','pool','alberca','The water in the pool is warm.'],
+  ['🏁','race','carrera','A marathon is a long race.'],['🏆','win','ganar','I think our team can win.'],
+  ['🙆','stretch','estirar','Stretch your muscles before you run.'],['🤾','throw','lanzar','Throw the ball to me!'],
+  ['🦘','jump','saltar','Jump up and down to warm up.'],['📦','lift','levantar','We are lifting heavy boxes.'],
+  ['🧘','lie down','acostarse','Lie down on the floor and relax.'],['🧗','climb','escalar','They want to climb a mountain.'],
+  ['🧍','stand up','ponerse de pie','Stand up when the teacher comes in.'],['🪑','sit down','sentarse','Please sit down.'],
+  ['🔄','turn','girar','Turn left at the park.'],['🥾','go hiking','ir de excursión','We\'re going hiking tomorrow.'],
+ ],
+ lesson:`<p>Toca cada tarjeta para voltearla 🔄 y el botón 🔊 para escuchar cómo se pronuncia. Luego haz la práctica.</p>
+ <div class="tip"><b>Truco:</b> di la palabra en voz alta y haz el movimiento (stretch, jump, sit down…). Tu cerebro lo recuerda mejor con el cuerpo.</div>`,
+ qs:[
+  {q:'There are thousands of ___ watching the game.',o:['fans','athletes','courts'],a:0,why:'fans = los aficionados que miran el partido.'},
+  {q:'I want to play basketball. Is there a ___ near here?',o:['pool','court','race'],a:1,why:'court = cancha de basket o tenis.'},
+  {q:'The water in the ___ is nice and warm.',o:['field','gym','pool'],a:2,why:'pool = alberca.'},
+  {q:'For yoga, you sometimes ___ on the floor.',o:['lie down','throw','climb'],a:0,why:'lie down = acostarse.'},
+  {q:'Basketball players ___ the ball to score.',o:['lift','throw','stretch'],a:1,why:'throw = lanzar.'},
+  {q:'A marathon is a very long ___.',o:['race','win','court'],a:0,why:'race = carrera.'},
+  {q:'We ___ our muscles before and after exercising.',o:['pull','stretch','turn'],a:1,why:'stretch = estirar.'},
+  {q:'Most people need three weeks to ___ that mountain.',o:['jump','climb','throw'],a:1,why:'climb = escalar.'},
+  {q:'The soccer players are running onto the ___.',o:['field','pool','gym'],a:0,why:'field = campo de futbol.'},
+  {q:'We\'re moving, so we are ___ a lot of boxes.',o:['lifting','stretching','turning'],a:0,why:'lift = levantar (cosas pesadas).'},
+ ]},
+{id:'reading',em:'📖',title:'Lectura: mensajes',sub:'Entender la idea',
+ lesson:`<p>En los exámenes te dan mensajes cortos (WhatsApp, avisos, invitaciones) y preguntan <b>qué quiere el que escribe</b>.</p>
+ <div class="tip"><b>Método en 3 pasos:</b><br>1️⃣ Lee primero la <b>pregunta</b>.<br>2️⃣ Busca en el texto la parte que responde (subráyala mentalmente).<br>3️⃣ Descarta: la respuesta trampa suele usar palabras del texto pero cambia el sentido.</div>
+ <div class="tip warn"><b>Frases clave para invitaciones:</b><br>
+ <span class="en">Would you like to come?</span> = ¿Quieres venir? (invitar)<br>
+ <span class="en">I'd love to, but…</span> = Me encantaría, pero… (<b>NO</b> va)<br>
+ <span class="en">Can you…?</span> = ¿Puedes…? (pedir un favor)<br>
+ <span class="en">instead</span> = en lugar de eso · <span class="en">join us</span> = únete</div>`,
+ qs:[
+  {ctx:'💬 "Hi Dani! I can\'t go to the cinema tonight because I\'m working late. Can we go on Sunday instead?"',q:'Why can\'t the writer go tonight?',o:['They are going on Sunday.','They are working late.','They don\'t like movies.'],a:1,why:'"because I\'m working late" es la razón. Sunday es la nueva propuesta, no la razón.'},
+  {ctx:'💬 "Thanks for the invitation to the barbecue! I\'d love to go, but I\'m visiting my grandma that day."',q:'What does the writer say?',o:['They can go to the barbecue.','They want to invite their grandma.','They can\'t go to the barbecue.'],a:2,why:'"I\'d love to, but…" = me encantaría PERO no puedo.'},
+  {ctx:'📌 "Free dance class! Wednesday 5 p.m. in the main hall. Wear comfortable shoes and bring water."',q:'What should people bring?',o:['Water.','Shoes and a snack.','A ticket.'],a:0,why:'"bring water" — los zapatos son para usar (wear), no para traer.'},
+  {ctx:'💬 "Hey Luis, I\'m at the beach with my sister. We\'re playing volleyball. Come and join us!"',q:'What are they doing now?',o:['Watching volleyball.','Playing volleyball.','Swimming.'],a:1,why:'"We\'re playing volleyball" = presente continuo = ahora.'},
+  {ctx:'💬 "Hi Pablo, I baked a cake for Mom but I\'m at school until 6. Can you put it in the fridge?"',q:'What does the writer want Pablo to do?',o:['Bake a cake.','Put the cake in the fridge.','Go to school.'],a:1,why:'"Can you put it in the fridge?" es el favor que pide.'},
+  {ctx:'📌 "Hello class! This week, write about your favorite healthy breakfast."',q:'What is the homework?',o:['Write about a healthy breakfast.','Eat a healthy breakfast.','Write about your favorite sport.'],a:0,why:'"write about your favorite healthy breakfast".'},
+  {ctx:'📱 "I usually swim alone, but today I\'m swimming with my cousin!"',q:'Which sentence is correct?',o:['The writer always swims with a cousin.','Today the writer is swimming with a cousin.','The writer never swims.'],a:1,why:'"usually alone" (rutina) pero "today with my cousin" (hoy es diferente).'},
+  {ctx:'💬 "Hi Mia! I\'m having a pizza night on Friday at 8. Would you like to come?"',q:'Why did the writer send this message?',o:['To ask Mia for pizza.','To invite Mia to a pizza night.','To change the time of the party.'],a:1,why:'"Would you like to come?" = invitar.'},
+ ]},
+{id:'listening',em:'🎧',title:'Listening',sub:'Escucha y responde',
+ lesson:`<p>Aquí la app <b>lee en voz alta</b> 🔊. Escucha sin leer primero. Si no entiendes, usa 🐢 (lento).</p>
+ <div class="tip"><b>Truco de listening:</b><br>1️⃣ Lee las preguntas <b>antes</b> de escuchar.<br>2️⃣ Escucha buscando números, días, lugares y nombres.<br>3️⃣ No te bloquees si una palabra no la entiendes: sigue con la idea general.</div>
+ <div class="tip warn"><b>Preguntas abiertas:</b> contesta corto y directo.<br>"What city…?" → <span class="en">Mexico City.</span> (no repitas toda la pregunta)</div>`,
+ audios:[
+  {text:"Hi, I'm Daniela. I'm a student and I work at a café on weekends. Every Saturday I wake up at seven and ride my bike to work. It takes twenty minutes. I always wear a helmet and gloves. Today is different, though. It's raining, so I'm taking the bus.",
+   qs:[{q:'Where does Daniela work on weekends?',o:['At a school','At a café','At a gym'],a:1},
+       {q:'How long does her bike ride take?',o:['Twenty minutes','Two hours','Seven minutes'],a:0},
+       {q:'What does she always wear?',o:['A hat and a jacket','A helmet and gloves','Sneakers'],a:1},
+       {q:'Why is today different?',o:['She is sick','It\'s raining, so she\'s taking the bus','She is on vacation'],a:1}]},
+  {text:"Welcome to the Spring Music Festival! This year about fifteen thousand people are coming. The festival lasts for three days, from Friday to Sunday, at River Park. There are concerts, food trucks and free art workshops. Don't forget to buy your ticket online before Thursday.",
+   qs:[{q:'How many people are coming?',o:['Fifty thousand','Fifteen thousand','Five thousand'],a:1},
+       {q:'How long does the festival last?',o:['One day','A week','Three days'],a:2},
+       {q:'What is free?',o:['Art workshops','Food','Tickets'],a:0},
+       {q:'When should people buy tickets?',o:['On Sunday','Before Thursday','At the park'],a:1}]},
+  {text:"My name is Tom. I usually go to the gym after class, but this week I'm training for a ten K race with my brother. We run in the park every morning. On Sunday, we're going to celebrate with a big breakfast.",
+   qs:[{q:'Where does Tom usually go after class?',o:['To the park','To the gym','Home'],a:1},
+       {q:'What is he doing this week?',o:['Training for a race','Studying for a test','Working'],a:0},
+       {q:'Who is he running with?',o:['His friend','His brother','His dad'],a:1},
+       {q:'What are they doing on Sunday?',o:['Running a marathon','Having a big breakfast','Going to the gym'],a:1}]},
+ ]},
+{id:'build',em:'🧩',title:'Arma la oración',sub:'Orden de palabras',
+ lesson:`<p>Toca las palabras en orden para formar la oración correcta. Si te equivocas, toca una palabra de arriba para regresarla.</p>
+ <div class="tip"><b>Orden básico en inglés:</b> Sujeto + verbo + complemento + lugar + tiempo<br>
+ <span class="en">I · am playing · soccer · in the park · now.</span></div>
+ <div class="tip"><b>Adverbios de frecuencia</b> van antes del verbo normal y después de <i>to be</i>:<br>
+ I <b>usually</b> run. · She is <b>always</b> happy.</div>`,
+ orders:[
+  {es:'Normalmente voy al gimnasio después de clases.',w:['I','usually','go','to','the','gym','after','class']},
+  {es:'Hoy estoy ayudando a mi familia.',w:['Today','I','am','helping','my','family']},
+  {es:'¿Qué vas a hacer este fin de semana?',w:['What','are','you','doing','this','weekend?']},
+  {es:'Ella no está chateando en línea.',w:['She','isn\'t','chatting','online']},
+  {es:'¿Tu hermano juega volleyball?',w:['Does','your','brother','play','volleyball?']},
+  {es:'Me encantaría ir, pero tengo planes.',w:['I\'d','love','to','go,','but','I','have','plans']},
+  {es:'Nunca corremos en la noche.',w:['We','never','run','at','night']},
+ ]},
+{id:'writing',em:'✍️',title:'Escritura',sub:'Emails y anuncios',
+ lesson:`<p>En el examen te piden escribir 35–50 palabras y te califican <b>contenido</b>, <b>organización</b> y <b>gramática</b>. La clave: responder <b>todos</b> los puntos que piden.</p>
+ <div class="tip"><b>Plantilla de email (amigo):</b><br>
+ <span class="en">Hi Alex,</span><br>
+ <span class="en">Thanks for your email!</span><br>
+ <span class="en">I usually</span> + deporte + <span class="en">with</span> + quién.<br>
+ <span class="en">I do it</span> + frecuencia (<span class="en">twice a week / every day</span>).<br>
+ <span class="en">I like it because</span> + razón.<br>
+ <span class="en">This weekend I'm</span> + verbo-ing (¡continuo!).<br>
+ <span class="en">See you soon,</span> + tu nombre</div>
+ <div class="tip"><b>Plantilla de anuncio:</b><br>
+ Qué: <span class="en">Come to our…!</span> · Cuándo: <span class="en">on Saturday at 6 p.m.</span> · Dónde: <span class="en">at the…</span> · Qué hacer: <span class="en">You can play…, eat…, meet…</span></div>
+ <div class="tip warn"><b>Errores comunes:</b> "every people" ❌ → <b>everyone</b> ✅ · "my sport fav is" ❌ → <b>my favorite sport is</b> ✅ · "she play" ❌ → <b>she plays</b> ✅ · "isn't often" → <b>not often</b>.</div>`,
+ tasks:[
+  {title:'Email a Alex',prompt:'Tu amigo Alex quiere empezar a hacer ejercicio. Escríbele un email (35–45 palabras).',
+   checks:[['Saludo (Hi…)',/\b(hi|hello|dear)\b/i],['Deporte que haces',/\b(play|run|swim|go|do|practice|ride)\w*\b/i],['Frecuencia',/\b(every|usually|always|often|sometimes|once|twice|times a week|on (mon|tues|wednes|thurs|fri|satur|sun)days?)\b/i],['Por qué te gusta (because)',/\bbecause\b/i],['Plan del fin de semana (I\'m + -ing)',/\b(i'?m|i am|we'?re|we are)\s+\w+ing\b/i],['Despedida',/\b(bye|see you|love|take care|best)\b/i]],min:35,max:45},
+  {title:'Anuncio: Movie Night',prompt:'Tu club organiza una noche de películas. Escribe un anuncio (40–50 palabras): qué es, cuándo, dónde y qué puede hacer la gente.',
+   checks:[['Qué es (movie night)',/\bmovie|film|cinema\b/i],['Cuándo (día / hora)',/\b(monday|tuesday|wednesday|thursday|friday|saturday|sunday|tonight|tomorrow|weekend|p\.?m|a\.?m|o'clock)\b/i],['Dónde (at / in)',/\b(at|in)\s+the\b/i],['Qué pueden hacer (can)',/\bcan\b/i],['Invitación (come / join)',/\b(come|join)\b/i]],min:40,max:50},
+ ]},
+];
+
+/* ============ NAVEGACIÓN ============ */
+const app=document.getElementById('app');
+function tab(t){['tHome','tMix','tErr'].forEach(id=>document.getElementById(id).classList.toggle('on',id===t))}
+function pct(id){return S.prog[id]||0}
+function go(v,arg){speechSynthesis&&speechSynthesis.cancel();window.scrollTo(0,0);
+  if(v==='home'){tab('tHome');return home()}
+  if(v==='unit')return unitView(arg);
+}
+function home(){
+  if(!S.name){
+    app.innerHTML=`<div class="card hello"><h2>👋 ¡Hola!</h2><p>Esta app te ayuda a practicar el inglés de <b>Evolve 2 (unidades 3 y 4)</b> paso a paso.</p></div>
+    <div class="card"><b>¿Cómo te llamas?</b><input type="text" id="nm" placeholder="Tu nombre" style="margin-top:10px"><button class="btn" onclick="setName()">Empezar 🚀</button></div>`;return}
+  const total=UNITS.reduce((a,u)=>a+pct(u.id),0)/UNITS.length;
+  app.innerHTML=`
+  <header class="top"><div class="logo">E↑</div><div><h1>English Up</h1><small>Evolve 2 · Unidades 3 y 4</small></div>
+   <div class="stats"><span class="pill">🔥 ${S.streak}</span><span class="pill">⭐ ${S.xp}</span></div></header>
+  <div class="card hello"><h2>¡Hola, ${esc(S.name)}! 💜</h2><p>Llevas el <b>${Math.round(total)}%</b> del curso. Te recomiendo empezar por <b>🔄 Presente simple vs. continuo</b>: es lo que más sale en los exámenes.</p></div>
+  <div class="grid">${UNITS.map(u=>`<button class="unit" onclick="go('unit','${u.id}')"><span class="em">${u.em}</span><b>${u.title}</b><span>${u.sub}</span><div class="bar"><i style="width:${pct(u.id)}%"></i></div></button>`).join('')}</div>
+  <p class="muted" style="text-align:center;margin-top:18px">Tu avance se guarda en este teléfono. · <a href="#" onclick="resetAll();return false" style="color:var(--muted)">Reiniciar</a></p>`;
+}
+function setName(){const v=document.getElementById('nm').value.trim();if(!v)return;S.name=v;save();touchDay();home()}
+function resetAll(){if(confirm('¿Borrar todo tu avance?')){localStorage.removeItem(KEY);location.reload()}}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function unitView(id){
+  const u=UNITS.find(x=>x.id===id);
+  let extra='';
+  if(u.cards)extra=`<h3>Tarjetas</h3><div id="fc"></div>`;
+  const action=u.audios?`<button class="btn" onclick="startListening('${id}')">🎧 Empezar listening</button>`:
+               u.orders?`<button class="btn" onclick="startOrder('${id}')">🧩 Empezar</button>`:
+               u.tasks?u.tasks.map((t,i)=>`<button class="btn ${i?'sec':''}" onclick="startWriting('${id}',${i})">✍️ ${t.title}</button>`).join(''):
+               `<button class="btn" onclick="startQuiz('${id}')">💪 Practicar (${u.qs.length} preguntas)</button>`;
+  app.innerHTML=`<button class="back" onclick="go('home')">← Inicio</button>
+   <div class="card"><h2>${u.em} ${u.title}</h2>${u.lesson}${extra}</div>${action}`;
+  if(u.cards)flash(u,0);
+}
+
+/* ============ TARJETAS ============ */
+function flash(u,i){
+  const c=u.cards[i],el=document.getElementById('fc');
+  el.innerHTML=`<div class="flash" id="fl" onclick="this.classList.toggle('flip')"><div class="in">
+   <div class="face"><div class="big">${c[0]}</div><div class="w">${c[1]}</div><div class="muted">Toca para voltear</div></div>
+   <div class="face b"><div class="w">${c[2]}</div><div>"${c[3]}"</div></div></div></div>
+   <div class="row"><button class="btn sec" style="margin:0" onclick="flash(UNITS.find(x=>x.id==='${u.id}'),${(i-1+u.cards.length)%u.cards.length})">◀</button>
+   <button class="btn sec" style="margin:0" onclick="speak('${c[1].replace(/'/g,"\\'")}. ${c[3].replace(/'/g,"\\'")}')">🔊</button>
+   <button class="btn sec" style="margin:0" onclick="flash(UNITS.find(x=>x.id==='${u.id}'),${(i+1)%u.cards.length})">▶</button></div>
+   <p class="muted" style="text-align:center">${i+1} / ${u.cards.length}</p>`;
+}
+
+/* ============ QUIZ GENÉRICO ============ */
+let Q=null;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startQuiz(id){const u=UNITS.find(x=>x.id===id);runQuiz(shuffle(u.qs).map(q=>({...q,unit:id})),id,u.title)}
+function runQuiz(list,unitId,title){Q={list,i:0,ok:0,unitId,title,missed:[]};touchDay();ask()}
+function ask(){
+  const it=Q.list[Q.i];
+  const order=shuffle(it.o.map((t,k)=>({t,k})));
+  app.innerHTML=`<button class="back" onclick="go('home')">← Salir</button>
+  <div class="progress"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+  <div class="card">${it.ctx?`<div class="ctx">${it.ctx} <button class="say" onclick="speak(${JSON.stringify(it.ctx.replace(/^[^"]*"|"$/g,''))})">🔊</button></div>`:''}
+  <div class="q">${it.q}</div>
+  <div class="opts">${order.map(o=>`<button class="opt" data-k="${o.k}" onclick="answer(this,${o.k})">${o.t}</button>`).join('')}</div>
+  <div id="fb"></div></div>`;
+}
+function answer(btn,k){
+  const it=Q.list[Q.i],good=k===it.a;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===it.a)b.classList.add('ok')});
+  if(!good)btn.classList.add('bad');
+  if(good){Q.ok++;S.xp+=10;S.errors=S.errors.filter(e=>e.q!==it.q)}
+  else{Q.missed.push(it);if(!S.errors.find(e=>e.q===it.q))S.errors.push(it)}
+  save();
+  const right=it.o[it.a];
+  document.getElementById('fb').innerHTML=`<div class="fb ${good?'ok':'bad'}">${good?'✅ ¡Muy bien!':'❌ Casi. La correcta es: <b>'+right+'</b>'}${it.why?'<br>💡 '+it.why:''}</div>
+   <button class="btn" onclick="nextQ()">${Q.i+1<Q.list.length?'Siguiente →':'Ver resultado'}</button>`;
+  try{speak(it.q.replace('___',right.split(' / ').join(' ')))}catch(e){}
+}
+function nextQ(){Q.i++;if(Q.i<Q.list.length)return ask();finish()}
+function finish(){
+  const p=Math.round(Q.ok/Q.list.length*100);
+  if(Q.unitId&&UNITS.find(u=>u.id===Q.unitId))S.prog[Q.unitId]=Math.max(pct(Q.unitId),p);
+  save();
+  const msg=p===100?'¡Perfecto! 🏆':p>=80?'¡Excelente! 🌟':p>=60?'¡Vas bien! 💪':'Sigue practicando, tú puedes 💜';
+  app.innerHTML=`<div class="card done-card"><div class="big">${p>=80?'🎉':p>=60?'👏':'🌱'}</div><h2>${msg}</h2>
+   <p><b>${Q.ok}</b> de <b>${Q.list.length}</b> correctas · +${Q.ok*10} ⭐</p>
+   ${Q.missed.length?`<p class="muted">Tus errores quedaron guardados en 🔁 <b>Mis errores</b> para repasarlos.</p>`:''}</div>
+   ${Q.missed.length?`<button class="btn" onclick="runQuiz(shuffle(Q.missed),'${Q.unitId||''}','Repaso')">🔁 Repetir solo las que fallé</button>`:''}
+   <button class="btn sec" onclick="go('home')">🏠 Inicio</button>`;
+}
+function startMix(){tab('tMix');const all=[];UNITS.forEach(u=>(u.qs||[]).forEach(q=>all.push({...q,unit:u.id})));runQuiz(shuffle(all).slice(0,10),null,'Repaso mixto')}
+function startErrors(){tab('tErr');
+  if(!S.errors.length){app.innerHTML=`<div class="card done-card"><div class="big">✨</div><h2>No tienes errores pendientes</h2><p class="muted">Cuando falles una pregunta aparecerá aquí para repasarla.</p></div><button class="btn" onclick="go('home')">🏠 Inicio</button>`;return}
+  runQuiz(shuffle(S.errors),null,'Mis errores')}
+
+/* ============ LISTENING ============ */
+let L=null;
+function startListening(id){const u=UNITS.find(x=>x.id===id);L={u,a:0,qi:0,ok:0,n:0};touchDay();lView()}
+function lView(){
+  const A=L.u.audios[L.a],it=A.qs[L.qi];
+  app.innerHTML=`<button class="back" onclick="go('unit','listening')">← Salir</button>
+  <div class="progress"><i style="width:${(L.a*4+L.qi)/(L.u.audios.length*4)*100}%"></i></div>
+  <div class="card"><div class="muted">Audio ${L.a+1} de ${L.u.audios.length}</div>
+   <div class="listen"><button onclick="speak(L.u.audios[L.a].text,0.92)">🔊 Escuchar</button><button onclick="speak(L.u.audios[L.a].text,0.68)">🐢 Lento</button></div>
+   <details><summary class="muted">Ver texto (solo si ya lo intentaste)</summary><p>${A.text}</p></details>
+   <div class="q" style="margin-top:12px">${it.q}</div>
+   <div class="opts">${it.o.map((t,k)=>`<button class="opt" data-k="${k}" onclick="lAns(this,${k})">${t}</button>`).join('')}</div><div id="fb"></div></div>`;
+}
+function lAns(btn,k){
+  const it=L.u.audios[L.a].qs[L.qi],good=k===it.a;L.n++;
+  document.querySelectorAll('.opt').forEach(b=>{b.disabled=true;if(+b.dataset.k===it.a)b.classList.add('ok')});
+  if(!good)btn.classList.add('bad');else{L.ok++;S.xp+=10;save()}
+  document.getElementById('fb').innerHTML=`<div class="fb ${good?'ok':'bad'}">${good?'✅ ¡Bien escuchado!':'❌ Era: <b>'+it.o[it.a]+'</b>. Vuelve a escuchar y fíjate en esa parte.'}</div><button class="btn" onclick="lNext()">Siguiente →</button>`;
+}
+function lNext(){
+  L.qi++;if(L.qi>=L.u.audios[L.a].qs.length){L.qi=0;L.a++}
+  if(L.a<L.u.audios.length)return lView();
+  const p=Math.round(L.ok/L.n*100);S.prog.listening=Math.max(pct('listening'),p);save();
+  app.innerHTML=`<div class="card done-card"><div class="big">🎧</div><h2>${p>=80?'¡Oído de oro!':'¡Buen trabajo!'}</h2><p><b>${L.ok}</b> de <b>${L.n}</b> correctas</p><p class="muted">Tip: escucha música o videos cortos en inglés con subtítulos en inglés 10 minutos al día.</p></div><button class="btn" onclick="startListening('listening')">🔁 Otra vez</button><button class="btn sec" onclick="go('home')">🏠 Inicio</button>`;
+}
+
+/* ============ ORDENAR ============ */
+let O=null;
+function startOrder(id){const u=UNITS.find(x=>x.id===id);O={u,i:0,ok:0,list:shuffle(u.orders)};touchDay();oView()}
+function oView(){
+  const it=O.list[O.i];O.pick=[];O.bank=shuffle(it.w.map((w,k)=>({w,k})));
+  app.innerHTML=`<button class="back" onclick="go('unit','build')">← Salir</button>
+  <div class="progress"><i style="width:${O.i/O.list.length*100}%"></i></div>
+  <div class="card"><div class="muted">Traduce:</div><div class="q">${it.es}</div>
+  <div class="chips" id="ans"></div><div class="chips bank" id="bank"></div>
+  <button class="btn" id="chk" onclick="oCheck()" disabled>Comprobar</button><div id="fb"></div></div>`;oDraw()}
+function oDraw(){
+  document.getElementById('ans').innerHTML=O.pick.map((b,i)=>`<button class="chip" onclick="oUn(${i})">${b.w}</button>`).join('');
+  document.getElementById('bank').innerHTML=O.bank.map((b,i)=>`<button class="chip ${O.pick.includes(b)?'used':''}" onclick="oPick(${i})">${b.w}</button>`).join('');
+  document.getElementById('chk').disabled=O.pick.length!==O.bank.length}
+function oPick(i){const b=O.bank[i];if(!O.pick.includes(b)){O.pick.push(b);oDraw()}}
+function oUn(i){O.pick.splice(i,1);oDraw()}
+function oCheck(){
+  const it=O.list[O.i],mine=O.pick.map(b=>b.w).join(' '),right=it.w.join(' '),good=mine===right;
+  if(good){O.ok++;S.xp+=15;save()}
+  document.getElementById('chk').remove();
+  document.getElementById('fb').innerHTML=`<div class="fb ${good?'ok':'bad'}">${good?'✅ ¡Perfecto!':'❌ Así va: <b>'+right+'</b>'}</div><button class="btn" onclick="oNext()">Siguiente →</button>`;
+  speak(right)}
+function oNext(){O.i++;if(O.i<O.list.length)return oView();
+  const p=Math.round(O.ok/O.list.length*100);S.prog.build=Math.max(pct('build'),p);save();
+  app.innerHTML=`<div class="card done-card"><div class="big">🧩</div><h2>¡Listo!</h2><p><b>${O.ok}</b> de <b>${O.list.length}</b> oraciones perfectas</p></div><button class="btn" onclick="startOrder('build')">🔁 Otra vez</button><button class="btn sec" onclick="go('home')">🏠 Inicio</button>`}
+
+/* ============ ESCRITURA ============ */
+let W=null;
+function startWriting(id,i){const u=UNITS.find(x=>x.id===id),t=u.tasks[i];W={t,i};touchDay();
+  const saved=(S.writing||{})[i]||'';
+  app.innerHTML=`<button class="back" onclick="go('unit','writing')">← Salir</button>
+  <div class="card"><h2>✍️ ${t.title}</h2><p>${t.prompt}</p>
+  <textarea id="tx" placeholder="Escribe aquí en inglés..." oninput="wCheck()">${esc(saved)}</textarea>
+  <p id="wc" class="muted"></p><ul class="check" id="cl"></ul>
+  <div class="tip warn" id="warn" style="display:none"></div></div>
+  <button class="btn" onclick="speak(document.getElementById('tx').value)">🔊 Escuchar lo que escribí</button>
+  <button class="btn sec" onclick="go('unit','writing')">Ver plantilla otra vez</button>`;wCheck()}
+function wCheck(){
+  const v=document.getElementById('tx').value,t=W.t,n=(v.trim().match(/\S+/g)||[]).length;
+  S.writing=S.writing||{};S.writing[W.i]=v;
+  let done=0;document.getElementById('cl').innerHTML=t.checks.map(c=>{const ok=c[1].test(v);if(ok)done++;return`<li class="${ok?'done':''}">${ok?'✅':'⬜'} ${c[0]}</li>`}).join('');
+  document.getElementById('wc').innerHTML=`Palabras: <b style="color:${n>=t.min&&n<=t.max?'var(--ok)':n>t.max?'var(--bad)':'var(--ink)'}">${n}</b> (meta ${t.min}–${t.max})`;
+  const tips=[];
+  if(/\bevery people\b/i.test(v))tips.push('"every people" → <b>everyone</b>');
+  if(/\b(he|she|it)\s+(play|go|run|like|want|do|have|swim|ride)\b/i.test(v))tips.push('Con he/she/it el verbo lleva <b>-s</b> (she play<b>s</b>, he go<b>es</b>, she ha<b>s</b>).');
+  if(/\b(is|are|am)\s+(play|go|run|swim|ride|watch|study|work)\b(?!ing)/i.test(v))tips.push('Después de is/are/am el verbo lleva <b>-ing</b> (is play<b>ing</b>).');
+  if(/\bi\s+is\b/i.test(v))tips.push('"I is" → <b>I am</b>.');
+  if(/\b(fav|favorit)\b/i.test(v))tips.push('Escribe completo: <b>favorite</b>.');
+  if(/(^|[.!?]\s+)i\b/.test(v))tips.push('"I" (yo) siempre va en <b>mayúscula</b>.');
+  const w=document.getElementById('warn');w.style.display=tips.length?'block':'none';w.innerHTML='<b>Revisa:</b><br>'+tips.join('<br>');
+  const p=Math.round((done/t.checks.length*0.7+(n>=t.min?0.3:n/t.min*0.3))*100);
+  S.prog.writing=Math.max(pct('writing'),p);save()}
+
+home();
+</script>
+</body>
+</html>
